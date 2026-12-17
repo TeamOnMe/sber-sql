@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef2f3">
+<title>Практикум SQL: 12 запросов</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Практикум SQL: пишем запросы</h1>
+    <div class="sub">12 задач. Пишешь SELECT — проверка говорит, что не сошлось.</div>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="count" id="count">0 из 12</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p><b>Как пользоваться.</b> В каждой карточке — условие и окно для запроса.
+    Напиши SELECT, нажми «Проверить запрос». Проверка сравнит результат с эталоном
+    и покажет, где разошлось: число строк, колонки, порядок.</p>
+    <p>SQLite работает прямо в телефоне: запросы никуда не отправляются, база
+    пересоздаётся перед каждой проверкой. Первый запуск скачивает около 700 КБ.</p>
+    <p>Полный разбор с эталонными запросами — <a href="docs/razbor.pdf">PDF</a>,
+    условия на бумаге — <a href="docs/zadaniya.pdf">PDF</a>.</p>
+  </div>
+
+  <details class="intro">
+    <summary>Таблицы и данные (нажми, чтобы посмотреть)</summary>
+    <p><b>DOCS</b> — журнал операций, 21 запись.</p>
+    <table class="schema-table">
+      <tr><th>Колонка</th><th>Тип</th><th>Что это</th></tr>
+      <tr><td><code>id</code></td><td>INTEGER</td><td>номер записи</td></tr>
+      <tr><td><code>code</code></td><td>TEXT</td><td>штрих-код документа</td></tr>
+      <tr><td><code>status</code></td><td>TEXT</td><td>Зарегистрирован / Отклонён / В обработке</td></tr>
+      <tr><td><code>date</code></td><td>TEXT</td><td>дата операции, ГГГГ-ММ-ДД</td></tr>
+      <tr><td><code>term</code></td><td>INTEGER</td><td>срок хранения, лет</td></tr>
+      <tr><td><code>vsp</code></td><td>TEXT</td><td>код подразделения</td></tr>
+    </table>
+    <p><b>PLACE</b> — справочник подразделений, 5 записей: <code>vsp</code>, <code>city</code>.
+    Один город может содержать несколько подразделений. В DOCS есть подразделение
+    <code>00499</code>, которого нет в справочнике, и в PLACE есть город Самара,
+    в котором нет документов — это специально, для задач 8 и 9.</p>
+  </details>
+
+  <div class="actions">
+    <button id="run">Проверить всё</button>
+  </div>
+
+  <p class="status-line" id="status" aria-live="polite">Проверка ещё не запускалась.</p>
+
+  <div id="list"></div>
+
+  <footer>
+    <p>Данные: 21 запись журнала и 5 подразделений — уменьшенная копия тестового задания.</p>
+    <button id="reset" class="linklike">Сбросить прогресс</button>
+  </footer>
+</main>
+
+<script src="sqljs/sql-wasm.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
